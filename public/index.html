@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Noah Delivery Services | Package Tracking</title>
+<meta name="description" content="Track your package with Noah Delivery Services. Fast, secure and reliable package delivery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2711%27 fill=%27%230b1f3a%27/%3E%3Cpath d=%27M8 14h20v16H8z%27 fill=%27%23ff7a1a%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--navy:#0b1f3a;--navy2:#13335d;--orange:#ff7a1a;--bg:#fff;--grey:#f1f3f6;--text:#1b2433;--muted:#5c6779;--line:#dde2ea;--card:#fff;--ok:#1a9d5c;--bad:#d64545;--warn:#c98a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d141f;--grey:#121b29;--text:#e8edf5;--muted:#9aa7ba;--line:#26344a;--card:#16212f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d141f;--grey:#121b29;--text:#e8edf5;--muted:#9aa7ba;--line:#26344a;--card:#16212f;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+header{background:var(--navy);position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem;line-height:1.1}
+.brand small{display:block;font-weight:500;color:var(--orange);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{color:#d6e0f0;text-decoration:none;padding:8px 11px;border-radius:8px;font-size:.92rem;font-weight:600}
+nav a:hover,nav a.on{background:var(--navy2);color:#fff}nav a.cta{background:var(--orange);color:#fff}
+main{min-height:60vh}.wrap{max-width:1100px;margin:auto;padding:28px 16px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff}
+.hero .wrap{padding:56px 16px 64px}.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 14px;max-width:700px}
+.hero h1 span{color:var(--orange)}.hero p{max-width:620px;color:#cbd7ea;font-size:1.05rem;margin:0 0 26px}
+.box{background:var(--card);color:var(--text);border-radius:14px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-width:640px}
+.box label,.f label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input,select,textarea{font:inherit;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);border-color:var(--orange)}
+.row input{flex:1 1 220px;width:auto}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 20px;background:var(--orange);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover{filter:brightness(1.07)}button.sec{background:var(--navy);color:#fff}button.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.msg{padding:12px 14px;border-radius:10px;margin-top:14px;font-weight:600}.msg.err{background:#fde8e8;color:#9b1c1c}.msg.ok{background:#e3f6ec;color:#14683f}.msg.info{background:var(--grey);color:var(--muted)}
+h2{color:var(--navy);margin:0 0 8px;font-size:1.8rem}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:#fff}}:root[data-theme="dark"] h2{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.card h3{margin:10px 0 6px;color:var(--text)}.card p{margin:0;color:var(--muted)}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--navy);display:grid;place-items:center}.ico svg{width:26px;height:26px;stroke:var(--orange);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.alt{background:var(--grey)}
+.res{margin-top:22px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.tn{font-size:1.25rem;font-weight:800;letter-spacing:.04em}
+.badge{display:inline-block;padding:5px 12px;border-radius:99px;font-weight:700;font-size:.85rem;background:var(--navy);color:#fff}
+.badge.Delivered{background:var(--ok)}.badge.On-Hold,.badge.Delivery-Attempted{background:var(--bad)}.badge.Out-for-Delivery{background:var(--orange)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.info div{background:var(--grey);border-radius:10px;padding:10px 12px}.info b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);margin:22px 0 8px}
+.st{text-align:center;position:relative;font-size:.78rem;color:var(--muted);padding:0 3px}
+.st i{display:block;width:26px;height:26px;border-radius:50%;background:var(--line);margin:0 auto 6px;position:relative;z-index:1;font-style:normal;color:#fff;line-height:26px;font-weight:700}
+.st::before{content:"";position:absolute;top:12px;left:-50%;width:100%;height:3px;background:var(--line)}.st:first-child::before{display:none}
+.st.done i,.st.done::before{background:var(--ok)}.st.now i{background:var(--orange);box-shadow:0 0 0 5px rgba(255,122,26,.25)}.st.now::before{background:var(--ok)}.st.done,.st.now{color:var(--text);font-weight:600}
+@media(max-width:700px){.steps{grid-template-columns:1fr}.st{text-align:left;display:flex;gap:12px;align-items:center;padding:7px 0}.st i{margin:0}.st::before{top:-16px;left:12px;width:3px;height:100%}}
+.tl{list-style:none;margin:10px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 14px 14px}.tl li::before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--orange)}
+.tl small{color:var(--muted);display:block}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.f .full{grid-column:1/-1}
+.sh{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}.sh:last-child{border:0}
+footer{background:var(--navy);color:#b9c6db;text-align:center;padding:22px 16px;font-size:.9rem}
+.kv{display:flex;gap:10px;margin:8px 0}.kv b{min-width:90px}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="brand" href="#home"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#13335d"/><path d="M8 14h20v16H8z" fill="#ff7a1a"/><path d="M28 19h8l5 6v5H28z" fill="#fff"/><circle cx="16" cy="32" r="4" fill="#0b1f3a" stroke="#fff" stroke-width="2"/><circle cx="34" cy="32" r="4" fill="#0b1f3a" stroke="#fff" stroke-width="2"/><path d="M13 14v8l3-2 3 2v-8" fill="#0b1f3a" opacity=".35"/></svg><span>Noah<small>Delivery Services</small></span></a>
+<nav id="nav"><a href="#home" data-r="home">Home</a><a href="#track" data-r="track">Track Package</a><a href="#services" data-r="services">Our Services</a><a href="#about" data-r="about">About Us</a><a href="#contact" data-r="contact">Contact Us</a><a class="cta" href="#admin-login" data-r="admin-login">Admin</a></nav>
+</div></header>
+<main id="app"></main>
+<footer>© <span id="yr"></span> Noah Delivery Services. Fast, secure and reliable package delivery.</footer>
+<script>
+const STEPS=["Order Received","Processing","Package Dispatched","In Transit","Arrived at Sorting Facility","Out for Delivery","Delivered"];
+const ALL=[...STEPS,"Delivery Attempted","On Hold"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cls=s=>String(s).replace(/ /g,"-");
+const fmt=t=>new Date(t).toLocaleString([],{dateStyle:"medium",timeStyle:"short"});
+const fmtD=d=>d?new Date(d+"T00:00:00").toLocaleDateString([],{dateStyle:"medium"}):"—";
+let isAdmin=false,ready=false,unsubTrack=null,all=[],editing=null,q="";
+const J=async(u,o)=>{const r=await fetch(u,o&&{...o,headers:{"Content-Type":"application/json"},body:o.body&&JSON.stringify(o.body)});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(d.error||"Request failed"),{status:r.status});return d};
+$("#yr").textContent=new Date().getFullYear();
+const icons={truck:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'};
+const ico=n=>`<div class="ico"><svg viewBox="0 0 24 24">${icons[n]}</svg></div>`;
+const trackBox=id=>`<div class="box"><label for="tn${id}">Enter Your Tracking Number</label><div class="row"><input id="tn${id}" data-tn placeholder="e.g. NDS-7K3QX9MPA2" autocomplete="off"><button data-act="track" data-id="${id}">Track Package</button></div><div id="out${id}"></div></div>`;
+const pages={
+home:()=>`<section class="hero"><div class="wrap"><h1>Fast, Secure &amp; <span>Reliable</span> Package Delivery.</h1><p>Noah Delivery Services moves your parcels, documents and freight from door to door with live tracking at every step, so you always know where your package is.</p>${trackBox("h")}</div></section>
+<div class="wrap"><h2>Why customers choose us</h2><div class="grid"><div class="card">${ico("bolt")}<h3>Fast delivery</h3><p>Same-day, next-day and standard options to suit every deadline.</p></div><div class="card">${ico("shield")}<h3>Secure handling</h3><p>Every package is logged, scanned and handled with care.</p></div><div class="card">${ico("pin")}<h3>Live tracking</h3><p>Enter your tracking number for real-time status and location.</p></div></div></div>`,
+track:()=>`<div class="wrap"><h2>Track Package</h2><p style="color:var(--muted)">Enter the tracking number you received from Noah Delivery Services.</p>${trackBox("t")}</div>`,
+services:()=>`<div class="wrap"><h2>Our Services</h2><p style="color:var(--muted)">Reliable logistics for individuals and businesses.</p><div class="grid"><div class="card">${ico("bolt")}<h3>Express Delivery</h3><p>Priority same-day and next-day delivery for urgent parcels.</p></div><div class="card">${ico("truck")}<h3>Standard Delivery</h3><p>Affordable door-to-door delivery for everyday shipments.</p></div><div class="card">${ico("globe")}<h3>International Shipping</h3><p>Cross-border courier service with customs support.</p></div><div class="card">${ico("box")}<h3>Business Logistics</h3><p>Scheduled pickups and bulk delivery for businesses.</p></div><div class="card">${ico("shield")}<h3>Secure &amp; Fragile</h3><p>Extra protection for valuables and fragile goods.</p></div><div class="card">${ico("pin")}<h3>Package Tracking</h3><p>Follow every shipment online, from pickup to doorstep.</p></div></div></div>`,
+about:()=>`<div class="wrap"><h2>About Us</h2><p style="max-width:700px">Noah Delivery Services is a courier and package delivery company built on three promises: speed, security and reliability. We pick up, process and deliver your packages with clear communication at every stage, backed by an online tracking system so customers are never left guessing.</p><div class="grid"><div class="card"><h3>Our mission</h3><p>Make sending and receiving packages simple, safe and transparent.</p></div><div class="card"><h3>Our values</h3><p>Care for every parcel, honesty in every update, respect for every customer.</p></div></div></div>`,
+contact:()=>`<div class="wrap"><h2>Contact Us</h2><p style="color:var(--muted)">Questions about a shipment? Have your tracking number ready.</p><div class="card" style="max-width:520px"><div class="kv"><b>Phone</b><span>Add your phone number here</span></div><div class="kv"><b>Email</b><span>Add your email address here</span></div><div class="kv"><b>Address</b><span>Add your office address here</span></div><div class="kv"><b>Hours</b><span>Mon–Sat, 8:00 – 18:00</span></div></div></div>`,
+"admin-login":()=>`<div class="wrap"><h2>Admin Login</h2><div class="card" style="max-width:420px">${!ready?'<div class="msg info">Loading…</div>':isAdmin?'<div class="msg ok">You are logged in as administrator.</div><p><a class="btn" href="#admin">Open Admin Dashboard</a> <button class="ghost" data-act="logout">Log out</button></p>':'<div class="f"><div class="full"><label for="lu">Username</label><input id="lu" autocomplete="username"></div><div class="full"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password"></div></div><p><button data-act="login">Log in</button></p><div id="l-msg"></div>'}</div></div>`,
+admin:()=>!isAdmin?`<div class="wrap"><h2>Admin Dashboard</h2><div class="msg ${ready?"err":"info"}">${ready?"Administrator login required.":"Loading…"} <a href="#admin-login">Admin Login</a></div></div>`:adminHTML()
+};
+function adminHTML(){const e=editing;const s=e||{};const list=all;
+return `<div class="wrap"><div class="top"><h2>Admin Dashboard</h2><span class="badge">${all.length} shipment${all.length==1?"":"s"}</span></div>
+<div class="card"><h3 style="margin-top:0">${e?"Edit shipment "+esc(e.tn):"Create new shipment"}</h3><div class="f">
+<div class="full"><label>Tracking number</label><input value="${esc(s.tn||"Generated automatically when you create the shipment")}" readonly></div>
+<div><label>Sender's name</label><input id="f-sender" value="${esc(s.sender)}"></div><div><label>Receiver's name</label><input id="f-receiver" value="${esc(s.receiver)}"></div>
+<div><label>Origin</label><input id="f-origin" value="${esc(s.origin)}"></div><div><label>Destination</label><input id="f-destination" value="${esc(s.destination)}"></div>
+<div class="full"><label>Package description</label><input id="f-description" value="${esc(s.description)}"></div>
+<div><label>Shipping date</label><input type="date" id="f-shipDate" value="${esc(s.shipDate)}"></div><div><label>Estimated delivery date</label><input type="date" id="f-eta" value="${esc(s.eta)}"></div>
+<div><label>Delivery status</label><select id="f-status">${ALL.map(a=>`<option ${a==(s.status||ALL[0])?"selected":""}>${a}</option>`).join("")}</select></div>
+<div><label>Current location</label><input id="f-location" value="${esc(s.location)}"></div>
+<div class="full"><label>Update note (shown in timeline, optional)</label><input id="f-note"></div></div>
+<div class="row" style="margin-top:14px"><button data-act="save">${e?"Save changes":"Create shipment"}</button>${e?'<button class="ghost" data-act="cancel">Cancel</button>':""}</div><div id="a-msg"></div></div>
+<div class="card" style="margin-top:18px"><div class="row"><input id="a-q" placeholder="Search by tracking number" value="${esc(q)}"></div><div id="a-list">${listHTML(list)}</div></div></div>`}
+function listHTML(l){return l.length?l.map(x=>`<div class="sh"><div><b>${esc(x.tn)}</b><br><small style="color:var(--muted)">${esc(x.sender)} → ${esc(x.receiver)} · ${esc(x.location||x.destination)}</small></div><div class="row" style="align-items:center"><span class="badge ${cls(x.status)}">${esc(x.status)}</span><button class="sec" data-act="edit" data-id="${esc(x.tn)}">Edit</button></div></div>`).join(""):'<div class="msg info">No shipments found.</div>'}
+function resultHTML(d){const h=d.history||[];let idx=STEPS.indexOf(d.status);h.forEach(x=>{idx=Math.max(idx,STEPS.indexOf(x.status))});
+const flag=ALL.indexOf(d.status)>6;
+return `<div class="res"><div class="top"><div><small style="color:var(--muted)">Tracking number</small><div class="tn">${esc(d.tn)}</div></div><span class="badge ${cls(d.status)}">${esc(d.status)}</span></div>
+${flag?`<div class="msg err">${d.status=="On Hold"?"This package is currently on hold.":"A delivery attempt was made but was unsuccessful."} Please contact us for help.</div>`:""}
+<div class="steps">${STEPS.map((s,i)=>`<div class="st ${i<idx?"done":i==idx?"now":""}"><i>${i<idx?"✓":i+1}</i>${s}</div>`).join("")}</div>
+<div class="info"><div><b>Sender</b>${esc(d.sender)}</div><div><b>Receiver</b>${esc(d.receiver)}</div><div><b>Origin</b>${esc(d.origin)}</div><div><b>Destination</b>${esc(d.destination)}</div><div><b>Package description</b>${esc(d.description)}</div><div><b>Shipping date</b>${fmtD(d.shipDate)}</div><div><b>Estimated delivery</b>${fmtD(d.eta)}</div><div><b>Current location</b>${esc(d.location||"—")}</div></div>
+<h3 style="margin:0">Delivery timeline</h3><ul class="tl">${h.slice().reverse().map(x=>`<li><b>${esc(x.status)}</b>${x.location?" — "+esc(x.location):""}${x.note?`<small>${esc(x.note)}</small>`:""}<small>${fmt(x.time)}</small></li>`).join("")}</ul></div>`}
+function route(){return(location.hash.slice(1)||"home")}
+function render(){const r=pages[route()]?route():"home";$("#app").innerHTML=pages[r]();document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r==r));
+if(r=="admin"&&isAdmin)loadAll()}
+async function loadAll(){try{all=await J("/api/admin/shipments"+(q?"?q="+encodeURIComponent(q):""));const l=$("#a-list");if(l)l.innerHTML=listHTML(all);const b=document.querySelector(".top .badge");if(b)b.textContent=all.length+" shipment"+(all.length==1?"":"s")}catch(e){if(e.status==401){isAdmin=false;render()}else{const m=$("#a-msg");if(m)msg(m,"Could not load shipments: "+e.message,"err")}}}
+const msg=(el,t,k)=>{el.innerHTML=`<div class="msg ${k}">${esc(t)}</div>`};
+function stopTrack(){if(unsubTrack){clearInterval(unsubTrack);unsubTrack=null}}
+async function lookup(tn,out,quiet){try{const d=await J("/api/track/"+encodeURIComponent(tn));out.innerHTML=resultHTML(d);return true}catch(e){if(!quiet||e.status==404){out.innerHTML='<div class="msg err">'+esc(e.status==404?"No package found for tracking number "+tn+". Please check the number and try again.":e.message)+'</div>'}return false}}
+async function track(id){const out=$("#out"+id),tn=$("#tn"+id).value.trim().toUpperCase().replace(/\s+/g,"");stopTrack();
+if(!tn)return msg(out,"Please enter a tracking number.","err");
+if(!/^[A-Z0-9-]{6,30}$/.test(tn))return msg(out,"That tracking number looks invalid. Tracking numbers look like NDS-XXXXXXXXXX.","err");
+msg(out,"Looking up your package…","info");
+if(await lookup(tn,out))unsubTrack=setInterval(()=>lookup(tn,out,true),15000)}
+const val=i=>$("#f-"+i).value.trim();
+async function save(){const m=$("#a-msg");const d={sender:val("sender"),receiver:val("receiver"),origin:val("origin"),destination:val("destination"),description:val("description"),shipDate:val("shipDate"),eta:val("eta"),status:$("#f-status").value,location:val("location"),note:val("note")};
+if(!d.sender||!d.receiver||!d.origin||!d.destination||!d.description)return msg(m,"Please fill in sender, receiver, origin, destination and description.","err");
+try{const was=!!editing;const r=was?await J("/api/admin/shipments/"+editing.tn,{method:"PUT",body:d}):await J("/api/admin/shipments",{method:"POST",body:d});editing=null;render();msg($("#a-msg"),(was?"Shipment updated: ":"Shipment created. Tracking number: ")+r.tn,"ok")}catch(e){if(e.status==401){isAdmin=false;render()}else msg(m,"Save failed: "+e.message,"err")}}
+async function login(){const m=$("#l-msg");try{await J("/api/admin/login",{method:"POST",body:{username:$("#lu").value,password:$("#lp").value}});isAdmin=true;location.hash="admin";render()}catch(e){msg(m,e.message,"err")}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+if(a=="track")track(b.dataset.id);
+if(a=="login")login();
+if(a=="logout")J("/api/admin/logout",{method:"POST",body:{}}).then(()=>{isAdmin=false;all=[];render()});
+if(a=="save")save();
+if(a=="cancel"){editing=null;render()}
+if(a=="edit"){editing=all.find(x=>x.tn==b.dataset.id)||null;render();scrollTo({top:0,behavior:"smooth"})}});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="lp")login();if(e.key=="Enter"&&e.target.matches("[data-tn]")){e.preventDefault();track(e.target.id.slice(2))}});
+document.addEventListener("input",e=>{if(e.target.id=="a-q"){q=e.target.value.trim().toUpperCase();loadAll()}});
+addEventListener("hashchange",()=>{stopTrack();render();scrollTo(0,0)});
+render();
+(async()=>{try{isAdmin=(await J("/api/admin/me")).admin}catch(e){isAdmin=false}ready=true;const r=route();if(r=="admin"||r=="admin-login")render()})();
+</script>
+</body>
+</html>
