@@ -1,0 +1,30 @@
+// Run: ADMIN_PASSWORD=testpassword123 node test.js  (starts its own server on a temp DB)
+const { spawn } = require('node:child_process'); const os = require('node:os'); const fs = require('node:fs'); const path = require('node:path');
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nds-')); const port = 3900 + Math.floor(Math.random() * 90);
+const srv = spawn('node', ['server.js'], { env: { ...process.env, PORT: port, DATA_DIR: dir, ADMIN_PASSWORD: 'testpassword123', ADMIN_USERNAME: 'admin' }, stdio: 'ignore' });
+const B = `http://localhost:${port}`; let fails = 0, cookie = '';
+const t = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (!ok) fails++; };
+const call = async (p, o = {}) => { const r = await fetch(B + p, { ...o, headers: { 'Content-Type': 'application/json', cookie, ...(o.headers || {}) }, body: o.body && JSON.stringify(o.body) }); let j = {}; try { j = await r.json(); } catch {} return { s: r.status, j, r }; };
+(async () => {
+  await new Promise(r => setTimeout(r, 1200));
+  const sh = { sender: 'Ann', receiver: 'Bob', origin: 'Lagos', destination: 'Abuja', description: 'Books', shipDate: '2026-12-01', eta: '2026-12-05', status: 'Order Received', location: 'Lagos hub' };
+  t('admin API rejects anonymous', (await call('/api/admin/shipments')).s === 401);
+  t('create rejects anonymous', (await call('/api/admin/shipments', { method: 'POST', body: sh })).s === 401);
+  t('bad login rejected', (await call('/api/admin/login', { method: 'POST', body: { username: 'admin', password: 'wrong' } })).s === 401);
+  const l = await call('/api/admin/login', { method: 'POST', body: { username: 'admin', password: 'testpassword123' } });
+  t('good login', l.s === 200); cookie = l.r.headers.get('set-cookie').split(';')[0];
+  const c = await call('/api/admin/shipments', { method: 'POST', body: sh }); t('create shipment', c.s === 201 && /^NDS-[A-Z0-9]{10}$/.test(c.j.tn));
+  const tn = c.j.tn; const pub = await call('/api/track/' + tn, { headers: { cookie: '' } });
+  t('public tracking works', pub.s === 200 && pub.j.receiver === 'Bob' && pub.j.history.length === 1);
+  const u = await call('/api/admin/shipments/' + tn, { method: 'PUT', body: { ...sh, status: 'In Transit', location: 'Kaduna', note: 'Left hub' } });
+  t('update shipment', u.s === 200);
+  const pub2 = await call('/api/track/' + tn, { headers: { cookie: '' } });
+  t('customer sees update', pub2.j.status === 'In Transit' && pub2.j.location === 'Kaduna' && pub2.j.history.length === 2);
+  t('invalid status rejected', (await call('/api/admin/shipments/' + tn, { method: 'PUT', body: { ...sh, status: 'Nope' } })).s === 400);
+  t('unknown tracking number 404', (await call('/api/track/NDS-AAAAAAAAAA', { headers: { cookie: '' } })).s === 404);
+  t('search works', (await call('/api/admin/shipments?q=' + tn.slice(4, 9))).j.length === 1);
+  t('unique numbers', new Set(await Promise.all(Array.from({ length: 20 }, async () => (await call('/api/admin/new-tn')).j.tn))).size === 20);
+  await call('/api/admin/logout', { method: 'POST', body: {} }); const lo = await call('/api/admin/shipments', { headers: { cookie: '' } });
+  t('no access without cookie', lo.s === 401);
+  srv.kill(); console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);
+})();

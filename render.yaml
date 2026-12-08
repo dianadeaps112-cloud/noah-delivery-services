@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: noah-delivery
+    runtime: docker
+    plan: starter
+    healthCheckPath: /
+    envVars:
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: noah-data
+      mountPath: /data
+      sizeGB: 1
